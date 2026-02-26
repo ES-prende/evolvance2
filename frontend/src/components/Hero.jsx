@@ -1,6 +1,5 @@
 import React from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
-import { heroData } from '../data/mockData';
+import { ArrowRight, Calendar } from 'lucide-react';
 import vanceVideo from '../media/presentacion-vance-avatar-evolvance.mp4';
 
 const Hero = () => {
@@ -11,111 +10,151 @@ const Hero = () => {
     }
   };
 
-  const openDemoPage = () => {
-    window.open('/#/demo', '_blank', 'noopener,noreferrer');
-  };
-
   return (
     <>
-      <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={heroData.backgroundImage}
-            alt="Torres Torneo Sevilla"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black"></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-[#D4AF37]/10 to-transparent"></div>
-        </div>
+      {/* HERO — fondo teal oscuro */}
+      <section
+        id="hero"
+        className="relative min-h-screen flex flex-col justify-center overflow-hidden"
+        style={{ background: '#1A2E2E' }}
+      >
+        {/* Overlays para profundidad */}
+        <div className="absolute inset-0 pointer-events-none" style={{
+          background: `
+            radial-gradient(ellipse 60% 70% at 80% 50%, rgba(201,168,76,0.08) 0%, transparent 65%),
+            radial-gradient(ellipse 50% 80% at 0% 100%, rgba(8,8,8,0.6) 0%, transparent 60%),
+            linear-gradient(135deg, rgba(8,8,8,0.5) 0%, rgba(26,46,46,0.3) 100%)
+          `
+        }}></div>
+
+        {/* Grid sutil */}
+        <div className="absolute inset-0 pointer-events-none" style={{
+          backgroundImage: `
+            linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px)
+          `,
+          backgroundSize: '60px 60px'
+        }}></div>
 
         {/* Content */}
-        <div className="container-custom relative z-10 text-center px-4 py-20">
-          {/* Announcement Badge */}
-          <div className="inline-flex items-center gap-2 bg-[#D4AF37]/10 backdrop-blur-md border border-[#D4AF37]/30 rounded-full px-6 py-2 mb-8 animate-fade-in-up">
-            <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-            <span className="font-outfit text-xs uppercase tracking-wider text-[#DBCE97] font-medium">
-              {heroData.announcement}
+        <div className="relative z-10 px-6 md:px-16 pt-36 pb-20">
+          {/* Eyebrow */}
+          <div className="flex items-center gap-3 mb-7 animate-fade-in-up">
+            <div className="w-10 h-[1px] bg-[#D4AF37]"></div>
+            <span className="font-outfit text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-medium">
+              Transformación Digital 360º · Sevilla
             </span>
           </div>
 
-          {/* Main Heading */}
-          <h1 className="heading-hero max-w-5xl mx-auto mb-6 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-            {heroData.title.split(' ').slice(0, 4).join(' ')}{' '}
-            <span className="text-gradient">
-              {heroData.title.split(' ').slice(4).join(' ')}
-            </span>
+          {/* Title */}
+          <h1
+            className="font-outfit font-black leading-[0.95] tracking-tight max-w-[900px] mb-5 animate-fade-in-up"
+            style={{
+              fontSize: 'clamp(3.2rem, 7vw, 6.5rem)',
+              animationDelay: '0.1s'
+            }}
+          >
+            <span className="sr-only">Transformación Digital 360 y Desarrollo de Software a Medida en Sevilla, Málaga y toda Andalucía - </span>
+            Para de competir.
+            <span className="block text-[#D4AF37] italic">Empieza a dominar.</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="body-large max-w-3xl mx-auto mb-6 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            {heroData.subtitle}
-          </p>
+          <div className="max-w-[520px] mb-12 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+            <p className="text-base md:text-lg leading-relaxed" style={{ color: 'rgba(245,242,236,0.75)' }}>
+              No somos una agencia más. <strong className="text-white font-medium">Somos el equipo de élite que entra en tu empresa</strong>, identifica cada punto de fuga y lo convierte en palanca de crecimiento. Software, automatizaciones y marketing unificados bajo un solo objetivo: <strong className="text-white font-medium">tus resultados.</strong>
+            </p>
+          </div>
 
-          {/* Bullets */}
-          {heroData.bullets && (
-            <div
-              className="grid md:grid-cols-3 gap-4 max-w-5xl mx-auto mb-10 animate-fade-in-up"
-              style={{ animationDelay: '0.25s' }}
-            >
-              {heroData.bullets.map((bullet, index) => (
-                <div key={bullet} className="bg-white/5 border border-white/10 rounded-2xl px-4 py-3 flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-[#D4AF37]"></div>
-                  <p className="body-small text-[#DBCE97] text-left">{bullet}</p>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+          {/* Actions */}
+          <div className="flex flex-wrap items-center gap-4 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
             <button
-              onClick={openDemoPage}
-              className="btn-primary group"
+              onClick={() => scrollToSection('#contacto')}
+              className="inline-flex items-center gap-2.5 bg-[#D4AF37] text-[#080808] font-outfit font-bold text-sm uppercase tracking-wider px-9 py-4 transition-all duration-300 hover:bg-[#E8C97A] hover:translate-y-[-2px] hover:shadow-[0_12px_40px_rgba(201,168,76,0.3)]"
+              style={{ clipPath: 'polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%)' }}
             >
-              {heroData.cta.primary}
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              Quiero resultados ahora
+              <ArrowRight className="w-4 h-4" />
             </button>
-            <a
-              href="https://calendly.com/admin-evol-vance/evolweb"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
+            <button
+              onClick={() => scrollToSection('#servicios')}
+              className="inline-flex items-center gap-2.5 text-white text-sm tracking-wider py-4 px-5 border-b border-white/25 transition-all duration-300 hover:text-[#D4AF37] hover:border-[#D4AF37]"
             >
-              {heroData.cta.secondary}
-            </a>
+              Ver cómo lo hacemos
+            </button>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto mt-20 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-            {[
-              { value: '100+', label: 'Proyectos Exitosos' },
-              { value: '24/7', label: 'Soporte Continuo' },
-              { value: '98%', label: 'Satisfacción Cliente' },
-              { value: '50+', label: 'Empresas Confían' }
-            ].map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-[#D4AF37] font-outfit mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-[#DBCE97] font-outfit uppercase tracking-wide">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Scroll Indicator */}
-          <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <div className="w-6 h-10 border-2 border-[#D4AF37] rounded-full flex items-start justify-center p-2">
-              <div className="w-1 h-2 bg-[#D4AF37] rounded-full"></div>
-            </div>
-          </div>
+          {/* Calendly Badge */}
+          <a
+            href="https://calendly.com/admin-evol-vance/evolweb"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 mt-8 px-5 py-2.5 text-xs uppercase tracking-wider text-[#D4AF37] border border-[#D4AF37]/35 bg-[#D4AF37]/10 transition-all duration-300 hover:bg-[#D4AF37]/20 animate-fade-in-up w-fit"
+            style={{ animationDelay: '0.4s' }}
+          >
+            <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse flex-shrink-0"></div>
+            <Calendar className="w-3.5 h-3.5" />
+            Agenda una llamada gratuita de 30 min — sin compromiso
+          </a>
         </div>
 
+        {/* Stats */}
+        <div className="hidden md:flex absolute bottom-12 right-16 gap-12 z-10 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+          {[
+            { value: '360°', label: 'Solución completa' },
+            { value: '3x', label: 'ROI medio cliente' },
+            { value: '0€', label: 'Si no hay resultados' }
+          ].map((stat, index) => (
+            <div key={index} className="text-right">
+              <div className="font-outfit font-black text-3xl text-[#D4AF37] leading-none">{stat.value}</div>
+              <div className="text-[0.72rem] uppercase tracking-wider mt-1" style={{ color: 'rgba(245,242,236,0.5)' }}>{stat.label}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Mobile Stats */}
+        <div className="flex md:hidden flex-wrap gap-8 px-6 pb-10 relative z-10 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+          {[
+            { value: '360°', label: 'Solución completa' },
+            { value: '3x', label: 'ROI medio cliente' },
+            { value: '0€', label: 'Si no hay resultados' }
+          ].map((stat, index) => (
+            <div key={index}>
+              <div className="font-outfit font-black text-2xl text-[#D4AF37] leading-none">{stat.value}</div>
+              <div className="text-[0.72rem] uppercase tracking-wider mt-1" style={{ color: 'rgba(245,242,236,0.5)' }}>{stat.label}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Scroll Line */}
+        <div className="hidden md:flex absolute bottom-8 left-16 items-center gap-3.5 z-10 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+          <div className="w-[1px] h-10" style={{ background: 'linear-gradient(to bottom, transparent, rgba(245,242,236,0.4))' }}></div>
+          <span className="text-[0.72rem] uppercase tracking-[0.15em]" style={{ color: 'rgba(245,242,236,0.4)' }}>Desplázate</span>
+        </div>
       </section>
 
-      {/* Sección con video de fondo */}
+      {/* BANDA DE CAPTACIÓN */}
+      <div className="bg-[#D4AF37] py-5 px-6 md:px-16 flex flex-col md:flex-row items-center justify-between gap-4 flex-wrap">
+        <div>
+          <span className="font-outfit font-extrabold text-sm uppercase tracking-wider text-[#080808]">
+            ¿Tu empresa está estancada?
+          </span>
+          <span className="text-sm text-[#080808]/70 ml-2 hidden md:inline">
+            En 30 minutos te decimos exactamente qué está fallando — y cómo lo arreglamos.
+          </span>
+        </div>
+        <a
+          href="https://calendly.com/admin-evol-vance/evolweb"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 bg-[#080808] text-[#D4AF37] font-outfit font-bold text-xs uppercase tracking-wider px-7 py-3 transition-all duration-300 hover:bg-[#111] hover:translate-y-[-1px] whitespace-nowrap rounded-sm"
+        >
+          Reserva tu diagnóstico gratuito
+          <ArrowRight className="w-3.5 h-3.5" />
+        </a>
+      </div>
+
+      {/* Sección con video de fondo — SIN MODIFICAR */}
       <section className="relative min-h-screen overflow-hidden bg-black">
         <div className="absolute inset-0 flex items-center justify-center px-4 md:px-10">
           <video
@@ -132,7 +171,7 @@ const Hero = () => {
           <div className="w-full h-full grid grid-cols-1 md:grid-cols-[1fr_0.4fr_1fr] gap-y-6 gap-x-[30px] items-center pt-[90px] md:pt-[190px] px-[30px]">
             <div className="text-2xl md:text-5xl font-semibold font-outfit drop-shadow-[0_0_22px_rgba(212,175,55,0.4)] leading-tight text-[var(--evolvance-beige)] tracking-wide text-justify ml-[20px] bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-[0_0_35px_rgba(212,175,55,0.25)] md:col-start-3 md:self-start">
               <span className="block bg-gradient-to-r from-[#e6d89d] via-white to-[#D4AF37] bg-clip-text text-transparent mt-[20px] mb-[20px]">
-                ¡Soy VANCE! 👋​
+                ¡Soy VANCE! 👋
               </span>
             </div>
             <div className="text-2xl md:text-5xl font-semibold font-outfit drop-shadow-[0_0_22px_rgba(212,175,55,0.4)] leading-tight text-[var(--evolvance-beige)] tracking-wide text-justify ml-[20px] bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-[0_0_35px_rgba(212,175,55,0.25)] md:col-start-1">
@@ -149,9 +188,6 @@ const Hero = () => {
           </div>
         </div>
 
-        <div className="absolute bottom-4 right-4 z-20 text-[var(--evolvance-beige)] italic text-sm md:text-base drop-shadow-lg">
-          *creado con GEMINI 3 PRO Veo
-        </div>
       </section>
     </>
   );

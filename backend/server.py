@@ -47,10 +47,72 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+class BlogPost(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    title: str
+    description: str
+    content: str = ""
+    category: str
+    image: str
+    slug: str
+    date: str = Field(default_factory=lambda: datetime.now(timezone.utc).strftime("%d %b %Y"))
+    tags: List[str] = []
+
+class BlogPostCreate(BaseModel):
+    title: str
+    description: str
+    content: str = ""
+    category: str
+    image: str
+    tags: List[str] = []
+    password: str
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
     return {"message": "Hello World"}
+
+# Blog persistence in memory if DB is down
+_memory_blog_posts: List[dict] = []
+
+@api_router.get("/blog", response_model=List[BlogPost])
+async def get_blog_posts():
+    if db is None:
+        return _memory_blog_posts
+    posts = await db.blog_posts.find({}, {"_id": 0}).sort("date", -1).to_list(100)
+    return posts
+
+@api_router.post("/blog", response_model=BlogPost)
+async def create_blog_post(input: BlogPostCreate):
+    # Simple hardcoded password check for the demo/MVP
+    ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "evolvance2025")
+    if input.password != ADMIN_PASSWORD:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=401, detail="Unauthorized: Incorrect password")
+    
+    # Generate slug from title
+    slug = input.title.lower().replace(" ", "-").replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ú", "u").replace("ñ", "n")
+    import re
+    slug = re.sub(r'[^a-z0-9-]', '', slug)
+    
+    post_obj = BlogPost(
+        title=input.title,
+        description=input.description,
+        content=input.content,
+        category=input.category,
+        image=input.image,
+        slug=slug,
+        tags=input.tags
+    )
+    
+    doc = post_obj.model_dump()
+    
+    if db is None:
+        _memory_blog_posts.insert(0, doc)
+        return post_obj
+
+    await db.blog_posts.insert_one(doc)
+    return post_obj
 
 @api_router.post("/status", response_model=StatusCheck)
 async def create_status_check(input: StatusCheckCreate):

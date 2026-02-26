@@ -1,14 +1,23 @@
 import React from 'react';
-import { Linkedin, Instagram, Twitter, Mail } from 'lucide-react';
+import { Linkedin, Instagram, Twitter, Mail, Phone } from 'lucide-react';
 import { companyInfo } from '../data/mockData';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  const scrollToSection = (href) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+  const handleNavClick = (e, href) => {
+    const isHomePage = window.location.hash === '#/' || window.location.hash === '';
+
+    if (href.startsWith('/#') && isHomePage) {
+      e.preventDefault();
+      const targetId = href.replace('/#', '#');
+      const element = document.querySelector(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else if (href === '/' && isHomePage) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -53,9 +62,9 @@ const Footer = () => {
                 className="w-10 h-10 rounded-full bg-[#D4AF37]/10 hover:bg-[#D4AF37] flex items-center justify-center transition-all group"
                 aria-label="X (Twitter)"
               >
-                <img 
-                  src="https://img.icons8.com/?size=100&id=de4vjQ6J061l&format=png&color=D4AF37" 
-                  alt="X" 
+                <img
+                  src="https://img.icons8.com/?size=100&id=de4vjQ6J061l&format=png&color=D4AF37"
+                  alt="X"
                   className="w-5 h-5 group-hover:brightness-0 group-hover:invert transition-all"
                 />
               </a>
@@ -66,6 +75,13 @@ const Footer = () => {
               >
                 <Mail className="w-5 h-5 text-[#D4AF37] group-hover:text-[#202121] transition-colors" />
               </a>
+              <a
+                href="tel:+34601869668"
+                className="w-10 h-10 rounded-full bg-[#D4AF37]/10 hover:bg-[#D4AF37] flex items-center justify-center transition-all group"
+                aria-label="Phone"
+              >
+                <Phone className="w-5 h-5 text-[#D4AF37] group-hover:text-[#202121] transition-colors" />
+              </a>
             </div>
           </div>
 
@@ -74,16 +90,17 @@ const Footer = () => {
             <h4 className="font-outfit text-white font-semibold text-lg mb-4">Enlaces</h4>
             <ul className="space-y-3">
               {[
-                { label: 'Inicio', href: '#hero' },
-                { label: 'Productos', href: '#productos' },
-                { label: 'Servicios', href: '#servicios' },
-                { label: 'Casos de Éxito', href: '#casos' },
-                { label: 'Contacto', href: '#contacto' }
+                { label: 'Inicio', href: '/' },
+                { label: 'Servicios', href: '/#servicios' },
+                { label: 'Productos', href: '/#productos' },
+                { label: 'Casos de Éxito', href: '/#casos' },
+                { label: 'Blog', href: '/blog' },
+                { label: 'Contacto', href: '/#contacto' }
               ].map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
-                    onClick={(e) => { e.preventDefault(); scrollToSection(link.href); }}
+                    href={`#${link.href}`}
+                    onClick={(e) => handleNavClick(e, link.href)}
                     className="body-small hover:text-[#D4AF37] transition-colors inline-block"
                   >
                     {link.label}
@@ -98,27 +115,27 @@ const Footer = () => {
             <h4 className="font-outfit text-white font-semibold text-lg mb-4">Servicios</h4>
             <ul className="space-y-3">
               <li>
-                <a href="#productos" onClick={(e) => { e.preventDefault(); scrollToSection('#productos'); }} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
+                <a href="#/#productos" onClick={(e) => handleNavClick(e, '/#productos')} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
                   Asistentes IA
                 </a>
               </li>
               <li>
-                <a href="#servicios" onClick={(e) => { e.preventDefault(); scrollToSection('#servicios'); }} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
+                <a href="#/#servicios" onClick={(e) => handleNavClick(e, '/#servicios')} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
                   CRM Personalizado
                 </a>
               </li>
               <li>
-                <a href="#servicios" onClick={(e) => { e.preventDefault(); scrollToSection('#servicios'); }} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
+                <a href="#/#servicios" onClick={(e) => handleNavClick(e, '/#servicios')} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
                   Desarrollo Web
                 </a>
               </li>
               <li>
-                <a href="#servicios" onClick={(e) => { e.preventDefault(); scrollToSection('#servicios'); }} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
+                <a href="#/#servicios" onClick={(e) => handleNavClick(e, '/#servicios')} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
                   Captación de Leads
                 </a>
               </li>
               <li>
-                <a href="#servicios" onClick={(e) => { e.preventDefault(); scrollToSection('#servicios'); }} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
+                <a href="#/#servicios" onClick={(e) => handleNavClick(e, '/#servicios')} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
                   Apps Móviles
                 </a>
               </li>

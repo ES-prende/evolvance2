@@ -14,19 +14,31 @@ const Header = () => {
   }, []);
 
   const navLinks = [
-    { label: 'Inicio', href: '#hero' },
-    { label: 'Productos', href: '#productos' },
-    { label: 'Servicios', href: '#servicios' },
-    { label: 'Casos de Éxito', href: '#casos' },
-    { label: 'Contacto', href: '#contacto' }
+    { label: 'Inicio', href: '/' },
+    { label: 'Servicios', href: '/#servicios' },
+    { label: 'Productos', href: '/#productos' },
+    { label: 'Casos de Éxito', href: '/#casos' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'Contacto', href: '/#contacto' }
   ];
 
-  const scrollToSection = (href) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+  const handleNavClick = (e, href) => {
+    const isHomePage = window.location.hash === '#/' || window.location.hash === '';
+
+    if (href.startsWith('/#') && isHomePage) {
+      e.preventDefault();
+      const targetId = href.replace('/#', '#');
+      const element = document.querySelector(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+        setIsMobileMenuOpen(false);
+      }
+    } else if (href === '/' && isHomePage) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       setIsMobileMenuOpen(false);
     }
+    // If not on home page or it's a direct link like /blog, let the default behavior happen (HashRouter will handle it)
   };
 
   return (
@@ -49,8 +61,8 @@ const Header = () => {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
-                onClick={(e) => { e.preventDefault(); scrollToSection(link.href); }}
+                href={`#${link.href}`}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="font-outfit text-sm font-medium text-[#DBCE97] hover:text-[#D4AF37] transition-colors duration-300 uppercase tracking-wider"
               >
                 {link.label}
@@ -87,8 +99,8 @@ const Header = () => {
               {navLinks.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
-                  onClick={(e) => { e.preventDefault(); scrollToSection(link.href); }}
+                  href={`#${link.href}`}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className="font-outfit text-base font-medium text-[#DBCE97] hover:text-[#D4AF37] transition-colors duration-300 uppercase tracking-wider"
                 >
                   {link.label}

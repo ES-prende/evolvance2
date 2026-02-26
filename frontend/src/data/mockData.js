@@ -347,3 +347,44 @@ export const faqData = [
     answer: "Nuestros asistentes soportan múltiples idiomas, incluyendo español, inglés, y muchos más. Se configuran específicamente para tu mercado."
   }
 ];
+
+export const blogPosts = [
+  {
+    id: 1,
+    title: "Cómo la Inteligencia Artificial está transformando el Real Estate en 2025",
+    description: "Descubre cómo los asistentes de voz y la automatización inteligente están ayudando a las inmobiliarias a captar un 40% más de propietarios sin aumentar costes.",
+    date: "24 Feb 2025",
+    category: "Real Estate IA",
+    image: "https://images.pexels.com/photos/7578891/pexels-photo-7578891.jpeg",
+    slug: "ia-real-estate-2025"
+  },
+  {
+    id: 2,
+    title: "Transformación Digital 360: El mapa de ruta para PYMES andaluzas",
+    description: "Una guía completa sobre consultoría estratégica y digitalización para pequeñas y medianas empresas en Sevilla, Málaga y toda Andalucía.",
+    date: "20 Feb 2025",
+    category: "Transformación Digital",
+    image: "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
+    slug: "transformacion-digital-360-pymes"
+  },
+  {
+    id: 3,
+    title: "Marketing Inmersivo: El impacto de los Tours Virtuales 3D en las conversiones",
+    description: "Análisis detallado sobre cómo el contenido inmersivo y los recorridos 360 aumentan el tiempo de permanencia en web y disparan el cierre de ventas.",
+    date: "15 Feb 2025",
+    category: "Marketing Inmersivo",
+    image: "https://images.pexels.com/photos/3761118/pexels-photo-3761118.jpeg",
+    slug: "marketing-inmersivo-tours-virtuales"
+  }
+];
+
+export const blogMetadata = {
+  title: "Evolvance Blog | Transformación Digital 360 & Inteligencia Artificial",
+  description: "Aprende cómo dominar tu mercado con IA, Marketing Inmersivo y Software a Medida. Guías expertas de Transformación Digital para Inmobiliarias, Clínicas y empresas en España.",
+  keywords: "blog transformacion digital, expertos inteligencia artificial españa, marketing inmersivo real estate, consultoria estrategica pymes, automatizacion procesos ia, tendencias tecnologia 2025, evolvance blog",
+  ogTitle: "Transformación Digital & IA: El Blog de Evolvance",
+  ogDescription: "Descubre las estrategias tecnológicas que están escalando negocios en 2025. Software, IA y Automatización.",
+  ogImage: "https://evolvance.es/og-blog.png",
+  twitterCard: "summary_large_image"
+};
+

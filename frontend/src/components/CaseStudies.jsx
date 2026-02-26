@@ -12,6 +12,7 @@ const CaseStudies = () => {
             Casos de Éxito
           </span>
           <h2 className="heading-1 mb-4">
+            <span className="sr-only">Software a Medida y Automatización de Procesos en Cádiz y Almería - </span>
             Empresas que ya{' '}
             <span className="text-gradient">evolucionaron</span>
           </h2>
@@ -70,7 +71,7 @@ const CaseStudies = () => {
 
         <div className="text-center mt-8">
           <p className="body-medium italic mt-4w">
-          
+
             ...entre otros...
           </p>
         </div>

@@ -1,5 +1,5 @@
-import React from "react";
-import { HashRouter as Router, Routes, Route } from "react-router-dom";
+import React, { useEffect } from "react";
+import { HashRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import "@/App.css";
 import "./styles/evolvance.css";
 import Header from "./components/Header";
@@ -10,39 +10,62 @@ import BrandValues from "./components/BrandValues";
 import CaseStudies from "./components/CaseStudies";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import SEODenseKeywords from "./components/SEODenseKeywords";
 import DemoPage from "./pages/DemoPage";
 import Privacy from "./pages/Privacy";
 import Legal from "./pages/Legal";
+import Blog from "./pages/Blog";
+import BlogAdmin from "./pages/BlogAdmin";
 
-const LandingPage = () => (
-  <div className="App">
-    <Header />
-    <main>
-      <Hero />
-      <FeaturedProducts />
-      <Services />
-      <BrandValues />
-      <CaseStudies />
-      <Contact />
-    </main>
-    <Footer />
+const LandingPage = () => {
+  const { pathname, hash } = useLocation();
 
-    {/* WhatsApp Floating Button */}
-    <a
-      href="https://chat.whatsapp.com/GGqFSVOseGvDCzrjwP2OBZ?mode=gi_t"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="fixed bottom-5 right-5 z-50 hover:scale-110 transition-transform duration-300"
-      aria-label="WhatsApp"
-    >
-      <img
-        src="https://iili.io/fczZ0vt.png"
-        alt="WhatsApp"
-        className="w-16 h-16 drop-shadow-2xl"
-      />
-    </a>
-  </div>
-);
+  useEffect(() => {
+    if (hash) {
+      setTimeout(() => {
+        // HashRouter will have hashes like #/#contacto
+        const targetId = hash.includes('/#') ? hash.split('/#')[1] : hash.replace('#', '');
+        const element = document.getElementById(targetId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
+
+  return (
+    <div className="App">
+      <SEODenseKeywords />
+      <Header />
+      <main>
+        <Hero />
+        <Services />
+        <FeaturedProducts />
+        <BrandValues />
+        <CaseStudies />
+        <Contact />
+      </main>
+      <Footer />
+
+      {/* WhatsApp Floating Button */}
+      <a
+        href="https://chat.whatsapp.com/GGqFSVOseGvDCzrjwP2OBZ?mode=gi_t"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-5 right-5 z-50 hover:scale-110 transition-transform duration-300"
+        aria-label="WhatsApp"
+      >
+        <img
+          src="https://iili.io/fczZ0vt.png"
+          alt="WhatsApp"
+          className="w-16 h-16 drop-shadow-2xl"
+        />
+      </a>
+    </div>
+  );
+};
 
 function App() {
   return (
@@ -50,6 +73,8 @@ function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/demo" element={<DemoPage />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog-admin" element={<BlogAdmin />} />
         <Route path="/privacidad" element={<Privacy />} />
         <Route path="/aviso-legal" element={<Legal />} />
       </Routes>

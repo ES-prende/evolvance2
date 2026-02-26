@@ -21,6 +21,7 @@ const FeaturedProducts = () => {
             Productos Destacados
           </span>
           <h2 className="heading-1 mb-4">
+            <span className="sr-only">Asistentes Virtuales con Inteligencia Artificial en Málaga y Servicios Online en toda España - </span>
             Asistentes de IA que{' '}
             <span className="text-gradient">transforman tu negocio</span>
           </h2>
@@ -46,7 +47,7 @@ const FeaturedProducts = () => {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#252525] to-transparent"></div>
-                
+
                 {/* Demo Badge */}
                 <div className="absolute top-4 right-4 bg-[#D4AF37] text-[#202121] px-3 py-1 rounded-full text-xs font-outfit font-semibold uppercase">
                   Demo Disponible
@@ -142,9 +143,8 @@ const VoiceDemo = () => {
         {[...Array(20)].map((_, i) => (
           <div
             key={i}
-            className={`w-1 bg-[#D4AF37] rounded-full transition-all duration-300 ${
-              isListening ? 'animate-pulse' : ''
-            }`}
+            className={`w-1 bg-[#D4AF37] rounded-full transition-all duration-300 ${isListening ? 'animate-pulse' : ''
+              }`}
             style={{
               height: `${isListening ? Math.random() * 100 : 20}%`,
               animationDelay: `${i * 0.05}s`
@@ -169,11 +169,10 @@ const VoiceDemo = () => {
 
       <button
         onClick={() => setIsListening(!isListening)}
-        className={`w-full py-3 rounded-lg font-outfit text-sm font-semibold uppercase transition-colors ${
-          isListening
-            ? 'bg-red-500 hover:bg-red-600 text-white'
-            : 'bg-[#D4AF37] hover:bg-[#DBCE97] text-[#202121]'
-        }`}
+        className={`w-full py-3 rounded-lg font-outfit text-sm font-semibold uppercase transition-colors ${isListening
+          ? 'bg-red-500 hover:bg-red-600 text-white'
+          : 'bg-[#D4AF37] hover:bg-[#DBCE97] text-[#202121]'
+          }`}
       >
         {isListening ? 'Detener' : 'Probar Asistente'}
       </button>

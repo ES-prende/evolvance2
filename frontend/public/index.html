@@ -1,59 +1,117 @@
 <!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="Evolvance - Agencia tecnológica especializada en asistentes de IA, CRM personalizados y soluciones digitales a medida en Sevilla" />
-        <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/logo-evolvance.png" />
-        <link rel="shortcut icon" href="%PUBLIC_URL%/logo-evolvance.png" />
-        <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo-evolvance.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />
-        <!--
-        manifest.json provides metadata used when your web app is installed on a
-        user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-        -->
-        <!--
-        Notice the use of %PUBLIC_URL% in the tags above.
-        It will be replaced with the URL of the `public` folder during the build.
-        Only files inside the `public` folder can be referenced from the HTML.
+<html lang="es">
 
-        Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-        work correctly both with client-side routing and a non-root public URL.
-        Learn how to configure a non-root public URL by running `npm run build`.
-        -->
-        <title>Evolvance | Soluciones Tecnológicas Premium</title>
-        <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
-        <!--
-        These two scripts have been added for the Visual Edits, please do not edit or remove them
-        -->
-        <script>
-            // Only load visual edit scripts when inside an iframe
-            if (window.self !== window.top) {
-                // Load debug monitor script
-                var debugMonitorScript = document.createElement('script');
-                debugMonitorScript.src = 'https://assets.emergent.sh/scripts/debug-monitor.js';
-                document.head.appendChild(debugMonitorScript);
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1A2E2E" />
 
-                // Configure Tailwind
-                window.tailwind = window.tailwind || {};
-                tailwind.config = {
-                    corePlugins: { preflight: false },
-                };
+    <!-- Primary Meta Tags -->
+    <title>Transformación Digital & Software a Medida en Andalucía | España | Evolvance</title>
+    <meta name="description"
+        content="Evolvance: Agencia líder en Transformación Digital 360º. Especialistas en Software a medida, Automatización con IA y Consultoría Premium en toda Andalucía (Sevilla, Málaga, Córdoba, Granada) y servicios online para toda España." />
+    <meta name="keywords"
+        content="transformacion digital andalucia, software a medida sevilla malaga cordoba, automatización procesos ia españa, consultoria tecnologica andalucia, agencia digital resultados españa, crm personalizado online" />
+    <meta name="author" content="Evolvance" />
 
-                // Load Tailwind CDN
-                var tailwindScript = document.createElement('script');
-                tailwindScript.src = 'https://cdn.tailwindcss.com';
-                document.head.appendChild(tailwindScript);
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://evolvance.es/" />
+    <meta property="og:title" content="Transformación Digital & Software a Medida en Andalucía | Evolvance" />
+    <meta property="og:description"
+        content="Domina tu mercado con tecnología de élite. Servicios en toda Andalucía y España. Transformamos tu empresa con software, IA y automatización orientada a resultados." />
+    <meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://evolvance.es/" />
+    <meta property="twitter:title" content="Transformación Digital & Software a Medida en Andalucía | Evolvance" />
+    <meta property="twitter:description"
+        content="Domina tu mercado con tecnología de élite. Software a medida y automatización con IA en toda Andalucía y España." />
+    <meta property="twitter:image" content="%PUBLIC_URL%/og-image.png" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/logo-evolvance.png" />
+    <link rel="shortcut icon" href="%PUBLIC_URL%/logo-evolvance.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo-evolvance.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Outfit:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Evolvance",
+          "image": "https://evolvance.es/logo-evolvance.png",
+          "@id": "https://evolvance.es",
+          "url": "https://evolvance.es",
+          "telephone": "+34613970023",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "C. Astronomía, 1, torre 2, planta 8, modulo 2",
+            "addressLocality": "Sevilla",
+            "addressRegion": "Andalucía",
+            "postalCode": "41015",
+            "addressCountry": "ES"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 37.4023,
+            "longitude": -5.9767
+          },
+          "areaServed": [
+            {
+              "@type": "State",
+              "name": "Andalucía"
+            },
+            {
+              "@type": "Country",
+              "name": "España"
             }
+          ],
+          "sameAs": [
+            "https://www.linkedin.com/company/evolvance-es/",
+            "https://www.instagram.com/evol_vance/",
+            "https://x.com/evolvanceIA"
+          ],
+          "description": "Empresa especializada en transformación digital, desarrollo de software a medida y automatización con IA. Servicios presenciales en Sevilla, Málaga, Córdoba, Granada, Cádiz, Almería, Huelva y Jaén, con servicios online en toda España.",
+          "priceRange": "$$$"
+        }
         </script>
-    </head>
-    <body>
-        <noscript>You need to enable JavaScript to run this app.</noscript>
-        <div id="root"></div>
-        <!--
+
+    <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
+    <script>
+        // Only load visual edit scripts when inside an iframe
+        if (window.self !== window.top) {
+            // Load debug monitor script
+            var debugMonitorScript = document.createElement('script');
+            debugMonitorScript.src = 'https://assets.emergent.sh/scripts/debug-monitor.js';
+            document.head.appendChild(debugMonitorScript);
+
+            // Configure Tailwind
+            window.tailwind = window.tailwind || {};
+            tailwind.config = {
+                corePlugins: { preflight: false },
+            };
+
+            // Load Tailwind CDN
+            var tailwindScript = document.createElement('script');
+            tailwindScript.src = 'https://cdn.tailwindcss.com';
+            document.head.appendChild(tailwindScript);
+        }
+    </script>
+</head>
+
+<body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.
 
@@ -63,11 +121,11 @@
       To begin the development, run `npm start` or `yarn start`.
       To create a production bundle, use `npm run build` or `yarn build`.
     -->
-        <script>
-            !(function (t, e) {
-                var o, n, p, r;
-                e.__SV ||
-                    ((window.posthog = e),
+    <script>
+        !(function (t, e) {
+            var o, n, p, r;
+            e.__SV ||
+                ((window.posthog = e),
                     (e._i = []),
                     (e.init = function (i, s, a) {
                         function g(t, e) {
@@ -100,23 +158,23 @@
                         var u = e;
                         for (
                             void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
-                                u.people = u.people || [],
-                                u.toString = function (t) {
-                                    var e = "posthog";
-                                    return (
-                                        "posthog" !== a && (e += "." + a),
-                                        t || (e += " (stub)"),
-                                        e
-                                    );
-                                },
-                                u.people.toString = function () {
-                                    return u.toString(1) + ".people (stub)";
-                                },
-                                o =
-                                    "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
-                                        " ",
-                                    ),
-                                n = 0;
+                            u.people = u.people || [],
+                            u.toString = function (t) {
+                                var e = "posthog";
+                                return (
+                                    "posthog" !== a && (e += "." + a),
+                                    t || (e += " (stub)"),
+                                    e
+                                );
+                            },
+                            u.people.toString = function () {
+                                return u.toString(1) + ".people (stub)";
+                            },
+                            o =
+                            "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
+                                " ",
+                            ),
+                            n = 0;
                             n < o.length;
                             n++
                         )
@@ -124,17 +182,18 @@
                         e._i.push([i, s, a]);
                     }),
                     (e.__SV = 1));
-            })(document, window.posthog || []);
-            posthog.init("phc_xAvL2Iq4tFmANRE7kzbKwaSqp1HJjN7x48s3vr0CMjs", {
-                api_host: "https://us.i.posthog.com",
-                person_profiles: "identified_only",
-                session_recording: {
-                    recordCrossOriginIframes: false,
-                    capturePerformance: false,
-                },
-                disable_session_recording: true,
-                capture_performance: false,
-            });
-        </script>
-    </body>
+        })(document, window.posthog || []);
+        posthog.init("phc_xAvL2Iq4tFmANRE7kzbKwaSqp1HJjN7x48s3vr0CMjs", {
+            api_host: "https://us.i.posthog.com",
+            person_profiles: "identified_only",
+            session_recording: {
+                recordCrossOriginIframes: false,
+                capturePerformance: false,
+            },
+            disable_session_recording: true,
+            capture_performance: false,
+        });
+    </script>
+</body>
+
 </html>
