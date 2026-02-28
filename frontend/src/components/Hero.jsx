@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Calendar } from 'lucide-react';
+import { heroData } from '../data/mockData';
 import vanceVideo from '../media/presentacion-vance-avatar-evolvance.mp4';
 
 const Hero = () => {
@@ -16,25 +17,22 @@ const Hero = () => {
       <section
         id="hero"
         className="relative min-h-screen flex flex-col justify-center overflow-hidden"
-        style={{ background: '#1A2E2E' }}
       >
-        {/* Overlays para profundidad */}
-        <div className="absolute inset-0 pointer-events-none" style={{
-          background: `
-            radial-gradient(ellipse 60% 70% at 80% 50%, rgba(201,168,76,0.08) 0%, transparent 65%),
-            radial-gradient(ellipse 50% 80% at 0% 100%, rgba(8,8,8,0.6) 0%, transparent 60%),
-            linear-gradient(135deg, rgba(8,8,8,0.5) 0%, rgba(26,46,46,0.3) 100%)
-          `
-        }}></div>
-
-        {/* Grid sutil */}
-        <div className="absolute inset-0 pointer-events-none" style={{
-          backgroundImage: `
-            linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px)
-          `,
-          backgroundSize: '60px 60px'
-        }}></div>
+        {/* Background Video with Overlay */}
+        <div className="absolute inset-0 z-0 bg-black">
+          {/* Video anchor al lado derecho */}
+          <video
+            src={vanceVideo}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute top-0 right-0 h-full opacity-85"
+            style={{ width: '75%', objectFit: 'cover', objectPosition: 'left center' }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/50"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent"></div>
+        </div>
 
         {/* Content */}
         <div className="relative z-10 px-6 md:px-16 pt-36 pb-20">
@@ -154,41 +152,6 @@ const Hero = () => {
         </a>
       </div>
 
-      {/* Sección con video de fondo — SIN MODIFICAR */}
-      <section className="relative min-h-screen overflow-hidden bg-black">
-        <div className="absolute inset-0 flex items-center justify-center px-4 md:px-10">
-          <video
-            className="w-full h-full max-h-screen max-w-none object-contain bg-black"
-            autoPlay
-            loop
-            muted
-            playsInline
-            src={vanceVideo}
-          />
-        </div>
-        <div className="absolute inset-0 bg-black/60 mr-30 ml-30"></div>
-        <div className="relative z-10 h-full flex items-center justify-center py-16 mr-30 ml-30">
-          <div className="w-full h-full grid grid-cols-1 md:grid-cols-[1fr_0.4fr_1fr] gap-y-6 gap-x-[30px] items-center pt-[90px] md:pt-[190px] px-[30px]">
-            <div className="text-2xl md:text-5xl font-semibold font-outfit drop-shadow-[0_0_22px_rgba(212,175,55,0.4)] leading-tight text-[var(--evolvance-beige)] tracking-wide text-justify ml-[20px] bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-[0_0_35px_rgba(212,175,55,0.25)] md:col-start-3 md:self-start">
-              <span className="block bg-gradient-to-r from-[#e6d89d] via-white to-[#D4AF37] bg-clip-text text-transparent mt-[20px] mb-[20px]">
-                ¡Soy VANCE! 👋
-              </span>
-            </div>
-            <div className="text-2xl md:text-5xl font-semibold font-outfit drop-shadow-[0_0_22px_rgba(212,175,55,0.4)] leading-tight text-[var(--evolvance-beige)] tracking-wide text-justify ml-[20px] bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-[0_0_35px_rgba(212,175,55,0.25)] md:col-start-1">
-              <span className="bg-gradient-to-r from-[#e6d89d] via-white to-[#D4AF37] bg-clip-text text-transparent">
-                la MascotIA de evolvance!
-              </span>
-            </div>
-            <div aria-hidden className="md:block hidden" />
-            <div className="relative z-30 text-2xl md:text-5xl font-semibold font-outfit drop-shadow-[0_0_22px_rgba(212,175,55,0.4)] leading-tight text-[var(--evolvance-beige)] tracking-wide text-center md:self-end mt-[80px] md:mt-[114px] mr-[20px] bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl px-8 py-8 shadow-[0_0_35px_rgba(212,175,55,0.25)] flex items-center justify-center">
-              <span className="bg-gradient-to-r from-[#e6d89d] via-[#D4AF37] to-[#e6d89d] bg-clip-text text-transparent">
-                ¡^^Saludos ^^!
-              </span>
-            </div>
-          </div>
-        </div>
-
-      </section>
     </>
   );
 };

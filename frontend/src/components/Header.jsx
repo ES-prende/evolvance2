@@ -17,7 +17,7 @@ const Header = () => {
     { label: 'Inicio', href: '/' },
     { label: 'Servicios', href: '/#servicios' },
     { label: 'Productos', href: '/#productos' },
-    { label: 'Casos de Éxito', href: '/#casos' },
+    { label: 'Casos de Éxito', href: '/casos-de-exito', newTab: true },
     { label: 'Blog', href: '/blog' },
     { label: 'Contacto', href: '/#contacto' }
   ];
@@ -43,7 +43,10 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-black shadow-lg border-b border-[#D4AF37]/20`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+        ? 'bg-black/90 backdrop-blur-md shadow-lg border-b border-[#D4AF37]/20 py-0'
+        : 'bg-transparent py-2'
+        }`}
     >
       <div className="container-custom">
         <div className="flex items-center justify-between h-20">
@@ -61,8 +64,10 @@ const Header = () => {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={`#${link.href}`}
-                onClick={(e) => handleNavClick(e, link.href)}
+                href={link.newTab ? `${window.location.origin}${window.location.pathname}#${link.href}` : `#${link.href}`}
+                onClick={link.newTab ? undefined : (e) => handleNavClick(e, link.href)}
+                target={link.newTab ? '_blank' : undefined}
+                rel={link.newTab ? 'noopener noreferrer' : undefined}
                 className="font-outfit text-sm font-medium text-[#DBCE97] hover:text-[#D4AF37] transition-colors duration-300 uppercase tracking-wider"
               >
                 {link.label}
@@ -99,8 +104,10 @@ const Header = () => {
               {navLinks.map((link) => (
                 <a
                   key={link.href}
-                  href={`#${link.href}`}
-                  onClick={(e) => handleNavClick(e, link.href)}
+                  href={link.newTab ? `${window.location.origin}${window.location.pathname}#${link.href}` : `#${link.href}`}
+                  onClick={link.newTab ? undefined : (e) => handleNavClick(e, link.href)}
+                  target={link.newTab ? '_blank' : undefined}
+                  rel={link.newTab ? 'noopener noreferrer' : undefined}
                   className="font-outfit text-base font-medium text-[#DBCE97] hover:text-[#D4AF37] transition-colors duration-300 uppercase tracking-wider"
                 >
                   {link.label}

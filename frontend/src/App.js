@@ -16,6 +16,7 @@ import Privacy from "./pages/Privacy";
 import Legal from "./pages/Legal";
 import Blog from "./pages/Blog";
 import BlogAdmin from "./pages/BlogAdmin";
+import CasosDeExito from "./pages/CasosDeExito";
 
 const LandingPage = () => {
   const { pathname, hash } = useLocation();
@@ -75,6 +76,7 @@ function App() {
         <Route path="/demo" element={<DemoPage />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog-admin" element={<BlogAdmin />} />
+        <Route path="/casos-de-exito" element={<CasosDeExito />} />
         <Route path="/privacidad" element={<Privacy />} />
         <Route path="/aviso-legal" element={<Legal />} />
       </Routes>

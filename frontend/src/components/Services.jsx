@@ -177,7 +177,7 @@ const Services = () => {
       desc: 'Desarrollamos el software exacto que tu empresa necesita: sin excesos, sin limitaciones. CRMs que centralizan todo, webs que convierten y sistemas de gestión que eliminan el caos operativo para siempre.',
       tags: [
         'Desarrollo web y landing pages de alta conversión',
-        'CRMs personalizados con facturación Verifactu',
+        'CRMs personalizados',
         'Sistemas de gestión a medida para tu sector'
       ]
     },
@@ -188,7 +188,8 @@ const Services = () => {
       desc: 'Conectamos todas las partes de tu negocio con flujos inteligentes. Lo que antes requería horas de trabajo manual, ahora ocurre automáticamente. Escala sin contratar más personas.',
       tags: [
         'Asistentes de voz y chatbots con IA',
-        'Automatizaciones n8n para cualquier proceso',
+        'Integraciones con CRM',
+        'Automatizaciones marketing',
         'Integración de herramientas y flujos 360º'
       ]
     }
