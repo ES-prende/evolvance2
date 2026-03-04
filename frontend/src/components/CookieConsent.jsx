@@ -5,10 +5,8 @@ const CookieConsent = () => {
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
-        // Check if user has already accepted cookies
         const consent = localStorage.getItem("cookie-consent");
         if (!consent) {
-            // Add a small delay for a better entry effect
             const timer = setTimeout(() => {
                 setIsVisible(true);
             }, 1000);
@@ -22,7 +20,6 @@ const CookieConsent = () => {
     };
 
     const declineCookies = () => {
-        // Even if they decline, we hide the popup for this session or mark as declined
         localStorage.setItem("cookie-consent", "declined");
         setIsVisible(false);
     };
@@ -30,32 +27,142 @@ const CookieConsent = () => {
     if (!isVisible) return null;
 
     return (
-        <div className="fixed bottom-0 left-0 right-0 z-[100] p-4 md:p-6 animate-in fade-in slide-in-from-bottom-10 duration-700">
-            <div className="max-w-7xl mx-auto">
-                <div className="bg-white/80 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div className="flex-1">
-                        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+        <div
+            style={{
+                position: "fixed",
+                bottom: 0,
+                left: 0,
+                right: 0,
+                zIndex: 9999,
+                padding: "1rem",
+                animation: "slideUp 0.5s ease-out forwards",
+            }}
+        >
+            <style>{`
+                @keyframes slideUp {
+                    from { transform: translateY(100%); opacity: 0; }
+                    to   { transform: translateY(0);    opacity: 1; }
+                }
+            `}</style>
+
+            <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+                <div
+                    style={{
+                        background: "linear-gradient(135deg, #111111 0%, #1a1a1a 100%)",
+                        border: "1px solid rgba(212, 175, 55, 0.35)",
+                        borderRadius: "16px",
+                        boxShadow: "0 -4px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(212,175,55,0.08)",
+                        padding: "1.5rem 2rem",
+                        display: "flex",
+                        flexWrap: "wrap",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "1.25rem",
+                    }}
+                >
+                    {/* Left: text */}
+                    <div style={{ flex: "1 1 300px" }}>
+                        <h3
+                            style={{
+                                margin: "0 0 0.4rem",
+                                fontSize: "1rem",
+                                fontWeight: 700,
+                                color: "#D4AF37",
+                                fontFamily: "'Outfit', sans-serif",
+                                letterSpacing: "0.03em",
+                                textTransform: "uppercase",
+                            }}
+                        >
                             Privacidad & Cookies 🍪
                         </h3>
-                        <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base leading-relaxed">
-                            Utilizamos cookies propias y de terceros para mejorar tu experiencia, analizar el tráfico y personalizar el contenido.
-                            Al hacer clic en "Aceptar", consientes el uso de todas las cookies. Puedes leer más en nuestra{" "}
-                            <Link to="/cookies" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">
+                        <p
+                            style={{
+                                margin: 0,
+                                fontSize: "0.85rem",
+                                color: "#DBCE97",
+                                lineHeight: 1.6,
+                                fontFamily: "'Manrope', sans-serif",
+                            }}
+                        >
+                            Utilizamos cookies propias y de terceros para mejorar tu experiencia,
+                            analizar el tráfico y personalizar el contenido. Al hacer clic en
+                            "Aceptar todas", consientes su uso.{" "}
+                            <Link
+                                to="/cookies"
+                                style={{
+                                    color: "#D4AF37",
+                                    fontWeight: 600,
+                                    textDecoration: "underline",
+                                    textUnderlineOffset: "3px",
+                                }}
+                            >
                                 Política de Cookies
-                            </Link>.
+                            </Link>
+                            .
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4 shrink-0 w-full md:w-auto">
+                    {/* Right: buttons */}
+                    <div
+                        style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "1rem",
+                            flexWrap: "wrap",
+                        }}
+                    >
                         <button
                             onClick={declineCookies}
-                            className="px-6 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+                            style={{
+                                background: "transparent",
+                                border: "1px solid rgba(212, 175, 55, 0.4)",
+                                borderRadius: "10px",
+                                padding: "0.55rem 1.3rem",
+                                color: "#DBCE97",
+                                fontSize: "0.82rem",
+                                fontWeight: 600,
+                                fontFamily: "'Outfit', sans-serif",
+                                cursor: "pointer",
+                                letterSpacing: "0.04em",
+                                transition: "all 0.2s ease",
+                            }}
+                            onMouseEnter={e => {
+                                e.currentTarget.style.borderColor = "#D4AF37";
+                                e.currentTarget.style.color = "#D4AF37";
+                            }}
+                            onMouseLeave={e => {
+                                e.currentTarget.style.borderColor = "rgba(212,175,55,0.4)";
+                                e.currentTarget.style.color = "#DBCE97";
+                            }}
                         >
                             Solo necesarias
                         </button>
+
                         <button
                             onClick={acceptCookies}
-                            className="flex-1 md:flex-none px-8 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-blue-500/25 active:scale-95"
+                            style={{
+                                background: "linear-gradient(135deg, #D4AF37 0%, #b8962e 100%)",
+                                border: "none",
+                                borderRadius: "10px",
+                                padding: "0.6rem 1.6rem",
+                                color: "#0A0A0A",
+                                fontSize: "0.82rem",
+                                fontWeight: 700,
+                                fontFamily: "'Outfit', sans-serif",
+                                cursor: "pointer",
+                                letterSpacing: "0.06em",
+                                textTransform: "uppercase",
+                                boxShadow: "0 4px 18px rgba(212, 175, 55, 0.35)",
+                                transition: "all 0.2s ease",
+                            }}
+                            onMouseEnter={e => {
+                                e.currentTarget.style.boxShadow = "0 6px 24px rgba(212,175,55,0.55)";
+                                e.currentTarget.style.transform = "scale(1.03)";
+                            }}
+                            onMouseLeave={e => {
+                                e.currentTarget.style.boxShadow = "0 4px 18px rgba(212,175,55,0.35)";
+                                e.currentTarget.style.transform = "scale(1)";
+                            }}
                         >
                             Aceptar todas
                         </button>

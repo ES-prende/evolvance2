@@ -49,8 +49,8 @@ const LandingPage = () => {
       <Header />
       <main>
         <Hero />
-        <Services />
         <FeaturedProducts />
+        <Services />
         <BrandValues />
         <CaseStudies />
         <Contact />
