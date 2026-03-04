@@ -229,27 +229,51 @@ export const brandValues = [
 export const caseStudies = [
   {
     id: 1,
-    client: "Nuestas IAs y Startups",
-    title: "Desarrollamos nuestras locuras",
-    description: "Creamos nuestras locuras con IA y nuestras startups con tecnología. Para arreglar problemas y resolver necesidades.",
-    results: "+340% productividad con IA, 24/7 locos!",
-    image: "https://iili.io/qHrATfS.png"
+    client: "Constructech , SAAS Startups",
+    title: "Corecons: CRM de construcción impulsado con IA",
+    description: "Convertimos la complejidad de la obra en eficiencia digital. Desarrollamos Corecons para resolver los cuellos de botella reales del sector mediante Inteligencia Artificial: automatizando el seguimiento de proyectos, la gestión de costes y la toma de decisiones. Presupuestos en minutos. No solo creamos software, construimos la tecnología que permite a las startups del sector escalar sin caos.",
+    results: "Innovación en tiempo real | Gestión 360° con IA",
+    image: "https://iili.io/KVM5tp9.png"
   },
   {
     id: 2,
     client: "Inmobiliaria",
     title: "Percent Servicios Inmobiliarios",
-    description: "Redujimos el tiempo de gestión en +200% y aumentó la atención profesional por el gran volumen de peticiones de clientes.",
-    results: "+200% respuesta rapida, +180% eficencia",
+    description: "Automatizamos la gestión de 400 llamadas diarias mediante un asistente de voz con IA. Logramos filtrar y cualificar cada lead en tiempo real, eliminando el cuello de botella y asegurando que el equipo comercial solo atienda oportunidades reales.",
+    results: "+200% respuesta rapida, +180% eficencia en leads",
     image: "https://iili.io/qHrzBnI.jpg"
   },
   {
     id: 3,
-    client: "Carlos Reina Asesores",
-    title: "Marca completa personalizada",
-    description: "Sistema de gestión de clientes, asistente de voz y chat IA, automatizaciones y reporting en tiempo real. Mas una App para su negocio.",
+    client: "Marketing",
+    title: "Identidad de marca corporativa: Carlos Reina Asesores",
+    description: "Transformamos su nombre en una marca de alto impacto, dotándola de una identidad única y el motor tecnológico necesario para liderar el mercado inmobiliario actual.",
     results: "Personalizado para su negocio",
     image: "https://iili.io/qHrILXV.png"
+  },
+  {
+    id: 4,
+    client: 'Desarrollo web, Software',
+    title: 'Web Corporativa: Carlos Reina Asesores',
+    description: 'Diseñamos y desarrollamos una plataforma web de alto impacto centrada en la conversión y la experiencia de usuario (UX).  El resultado es una herramienta digital que gestiona el tráfico de forma autónoma, proyectando una imagen de máxima profesionalidad y solidez.',
+    results: '70% Carga de gestión manual +35% Conversión de clientes',
+    image: 'https://iili.io/qBx95Vn.png'
+  },
+  {
+    id: 5,
+    client: 'Estrategia Local 360° | Reformas & Instalaciones',
+    title: 'Servicios Andalusí: Identidad y dominio digital',
+    description: 'Diseñamos su identidad y web profesional para captar proyectos de reforma en Sevilla. Dominamos el posicionamiento en Google Maps para liderar las búsquedas locales de electricidad y fontanería. Optimizamos sus redes sociales como un catálogo de confianza que transforma seguidores en solicitudes reales..',
+    results: 'Top 3 Google Maps , +120% Solicitudes de presupuesto',
+    image: 'https://iili.io/qf6525b.png'
+  },
+  {
+    id: 6,
+    client: 'Ecommerce ',
+    title: 'Desarrollo Web y dashboard gestion: Macout',
+    description: 'Dashboard a medida para la edición masiva de su catálogo de ordenadores Apple reacondicionados. Control de stock, precios y estados técnicos en tiempo real con una interfaz intuitiva de alta velocidad.',
+    results: 'Gestión en tiempo real, +100% Agilidad en catálogo',
+    image: 'https://iili.io/qBxNcJV.png'
   }
 ];
 
@@ -348,35 +372,7 @@ export const faqData = [
   }
 ];
 
-export const blogPosts = [
-  {
-    id: 1,
-    title: "Cómo la Inteligencia Artificial está transformando el Real Estate en 2025",
-    description: "Descubre cómo los asistentes de voz y la automatización inteligente están ayudando a las inmobiliarias a captar un 40% más de propietarios sin aumentar costes.",
-    date: "24 Feb 2025",
-    category: "Real Estate IA",
-    image: "https://images.pexels.com/photos/7578891/pexels-photo-7578891.jpeg",
-    slug: "ia-real-estate-2025"
-  },
-  {
-    id: 2,
-    title: "Transformación Digital 360: El mapa de ruta para PYMES andaluzas",
-    description: "Una guía completa sobre consultoría estratégica y digitalización para pequeñas y medianas empresas en Sevilla, Málaga y toda Andalucía.",
-    date: "20 Feb 2025",
-    category: "Transformación Digital",
-    image: "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
-    slug: "transformacion-digital-360-pymes"
-  },
-  {
-    id: 3,
-    title: "Marketing Inmersivo: El impacto de los Tours Virtuales 3D en las conversiones",
-    description: "Análisis detallado sobre cómo el contenido inmersivo y los recorridos 360 aumentan el tiempo de permanencia en web y disparan el cierre de ventas.",
-    date: "15 Feb 2025",
-    category: "Marketing Inmersivo",
-    image: "https://images.pexels.com/photos/3761118/pexels-photo-3761118.jpeg",
-    slug: "marketing-inmersivo-tours-virtuales"
-  }
-];
+export const blogPosts = [];
 
 export const blogMetadata = {
   title: "Evolvance Blog | Transformación Digital 360 & Inteligencia Artificial",

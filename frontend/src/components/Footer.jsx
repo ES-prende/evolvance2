@@ -1,4 +1,4 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
 import { Linkedin, Instagram, Twitter, Mail, Phone } from 'lucide-react';
 import { companyInfo } from '../data/mockData';
 
@@ -115,28 +115,28 @@ const Footer = () => {
             <h4 className="font-outfit text-white font-semibold text-lg mb-4">Servicios</h4>
             <ul className="space-y-3">
               <li>
-                <a href="#/#productos" onClick={(e) => handleNavClick(e, '/#productos')} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
-                  Asistentes IA
+                <a href="#/#servicios" onClick={(e) => handleNavClick(e, '/#servicios')} className="body-small hover:text-[#D4AF37] transition-colors inline-block text-sm">
+                  Marketing Digital
                 </a>
               </li>
               <li>
-                <a href="#/#servicios" onClick={(e) => handleNavClick(e, '/#servicios')} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
-                  CRM Personalizado
-                </a>
-              </li>
-              <li>
-                <a href="#/#servicios" onClick={(e) => handleNavClick(e, '/#servicios')} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
-                  Desarrollo Web
-                </a>
-              </li>
-              <li>
-                <a href="#/#servicios" onClick={(e) => handleNavClick(e, '/#servicios')} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
+                <a href="#/#servicios" onClick={(e) => handleNavClick(e, '/#servicios')} className="body-small hover:text-[#D4AF37] transition-colors inline-block text-sm">
                   Captación de Leads
                 </a>
               </li>
               <li>
-                <a href="#/#servicios" onClick={(e) => handleNavClick(e, '/#servicios')} className="body-small hover:text-[#D4AF37] transition-colors inline-block">
-                  Apps Móviles
+                <a href="#/#servicios" onClick={(e) => handleNavClick(e, '/#servicios')} className="body-small hover:text-[#D4AF37] transition-colors inline-block text-sm">
+                  Experiencia Inmersiva
+                </a>
+              </li>
+              <li>
+                <a href="#/#servicios" onClick={(e) => handleNavClick(e, '/#servicios')} className="body-small hover:text-[#D4AF37] transition-colors inline-block text-sm">
+                  Software a Medida
+                </a>
+              </li>
+              <li>
+                <a href="#/#servicios" onClick={(e) => handleNavClick(e, '/#servicios')} className="body-small hover:text-[#D4AF37] transition-colors inline-block text-sm">
+                  Automatización IA
                 </a>
               </li>
             </ul>
@@ -152,12 +152,15 @@ const Footer = () => {
             © {currentYear} Evolvance. Todos los derechos reservados.
           </p>
           <div className="flex items-center gap-6">
-            <a href="/privacidad" className="body-small text-[#888] hover:text-[#D4AF37] transition-colors">
+            <Link to="/privacidad" className="body-small text-[#888] hover:text-[#D4AF37] transition-colors">
               Política de Privacidad
-            </a>
-            <a href="/aviso-legal" className="body-small text-[#888] hover:text-[#D4AF37] transition-colors">
-              Términos y Condiciones
-            </a>
+            </Link>
+            <Link to="/cookies" className="body-small text-[#888] hover:text-[#D4AF37] transition-colors">
+              Política de Cookies
+            </Link>
+            <Link to="/aviso-legal" className="body-small text-[#888] hover:text-[#D4AF37] transition-colors">
+              Aviso Legal
+            </Link>
           </div>
         </div>
       </div>

@@ -14,9 +14,19 @@ import SEODenseKeywords from "./components/SEODenseKeywords";
 import DemoPage from "./pages/DemoPage";
 import Privacy from "./pages/Privacy";
 import Legal from "./pages/Legal";
+import Cookies from "./pages/Cookies";
 import Blog from "./pages/Blog";
 import BlogAdmin from "./pages/BlogAdmin";
 import CasosDeExito from "./pages/CasosDeExito";
+import CookieConsent from "./components/CookieConsent";
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
 
 const LandingPage = () => {
   const { pathname, hash } = useLocation();
@@ -24,15 +34,12 @@ const LandingPage = () => {
   useEffect(() => {
     if (hash) {
       setTimeout(() => {
-        // HashRouter will have hashes like #/#contacto
         const targetId = hash.includes('/#') ? hash.split('/#')[1] : hash.replace('#', '');
         const element = document.getElementById(targetId);
         if (element) {
           element.scrollIntoView({ behavior: 'smooth' });
         }
       }, 100);
-    } else {
-      window.scrollTo(0, 0);
     }
   }, [pathname, hash]);
 
@@ -71,6 +78,8 @@ const LandingPage = () => {
 function App() {
   return (
     <Router>
+      <ScrollToTop />
+      <CookieConsent />
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/demo" element={<DemoPage />} />
@@ -78,6 +87,7 @@ function App() {
         <Route path="/blog-admin" element={<BlogAdmin />} />
         <Route path="/casos-de-exito" element={<CasosDeExito />} />
         <Route path="/privacidad" element={<Privacy />} />
+        <Route path="/cookies" element={<Cookies />} />
         <Route path="/aviso-legal" element={<Legal />} />
       </Routes>
     </Router>

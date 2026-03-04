@@ -22,14 +22,9 @@ const CaseStudies = () => {
           </p>
         </div>
 
-        {/* Results Question */}
-        <div className="text-center mb-12">
-          <h3 className="heading-3 text-white">¿Quieres resultados como estos?</h3>
-        </div>
-
         {/* Case Studies Grid */}
         <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {caseStudies.map((study, index) => (
+          {caseStudies.slice(0, 3).map((study, index) => (
             <div
               key={study.id}
               className="card-featured overflow-hidden hover-lift animate-fade-in-up"
@@ -55,7 +50,7 @@ const CaseStudies = () => {
                 </div>
 
                 <h3 className="heading-3 text-white mb-3">{study.title}</h3>
-                <p className="body-medium text-[#DBCE97] mb-4">{study.description}</p>
+                <p className="body-medium text-[#DBCE97] mb-4 line-clamp-3">{study.description}</p>
 
                 {/* Results */}
                 <div className="flex items-center gap-2 p-3 bg-[#D4AF37]/5 border border-[#D4AF37]/20 rounded-lg">
@@ -69,29 +64,14 @@ const CaseStudies = () => {
           ))}
         </div>
 
-        <div className="text-center mt-8">
-          <p className="body-medium italic mt-4w">
-
-            ...entre otros...
-          </p>
-        </div>
-
-        {/* CTA */}
         <div className="text-center mt-16">
-          <div className="inline-block glass-card p-8 max-w-2xl">
-            <h3 className="heading-3 mb-4">¿Quieres resultados como estos?</h3>
-            <p className="body-medium mb-6">
-              Cada proyecto es único. Contáctanos para una consultoría gratuita y descubre cómo podemos ayudarte
-            </p>
-            <a
-              href="https://calendly.com/admin-evol-vance/evolweb"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-            >
-              Consultoría Gratuita
-            </a>
-          </div>
+          <a
+            href="#/casos-de-exito"
+            className="inline-flex items-center gap-2 py-3 px-8 border border-[#D4AF37]/30 rounded-full text-[#D4AF37] font-semibold hover:bg-[#D4AF37]/10 transition-all italic hover:not-italic group"
+          >
+            ...entre otros...
+            <TrendingUp className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+          </a>
         </div>
       </div>
     </section>

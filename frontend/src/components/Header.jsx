@@ -17,7 +17,7 @@ const Header = () => {
     { label: 'Inicio', href: '/' },
     { label: 'Servicios', href: '/#servicios' },
     { label: 'Productos', href: '/#productos' },
-    { label: 'Casos de Éxito', href: '/casos-de-exito', newTab: true },
+    { label: 'Casos de Éxito', href: '/casos-de-exito' },
     { label: 'Blog', href: '/blog' },
     { label: 'Contacto', href: '/#contacto' }
   ];
@@ -38,7 +38,6 @@ const Header = () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       setIsMobileMenuOpen(false);
     }
-    // If not on home page or it's a direct link like /blog, let the default behavior happen (HashRouter will handle it)
   };
 
   return (
@@ -51,7 +50,7 @@ const Header = () => {
       <div className="container-custom">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <a href="/" className="flex items-center space-x-3 group">
+          <a href="/#/" className="flex items-center space-x-3 group">
             <img
               src="https://customer-assets.emergentagent.com/job_2d5da32d-c8d7-4484-9889-ef5971ddb3aa/artifacts/et1hsjc0_logo%2Btexto-evolvance.png"
               alt="Evolvance"
@@ -64,10 +63,8 @@ const Header = () => {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.newTab ? `${window.location.origin}${window.location.pathname}#${link.href}` : `#${link.href}`}
-                onClick={link.newTab ? undefined : (e) => handleNavClick(e, link.href)}
-                target={link.newTab ? '_blank' : undefined}
-                rel={link.newTab ? 'noopener noreferrer' : undefined}
+                href={`#${link.href}`}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="font-outfit text-sm font-medium text-[#DBCE97] hover:text-[#D4AF37] transition-colors duration-300 uppercase tracking-wider"
               >
                 {link.label}
@@ -104,10 +101,8 @@ const Header = () => {
               {navLinks.map((link) => (
                 <a
                   key={link.href}
-                  href={link.newTab ? `${window.location.origin}${window.location.pathname}#${link.href}` : `#${link.href}`}
-                  onClick={link.newTab ? undefined : (e) => handleNavClick(e, link.href)}
-                  target={link.newTab ? '_blank' : undefined}
-                  rel={link.newTab ? 'noopener noreferrer' : undefined}
+                  href={`#${link.href}`}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className="font-outfit text-base font-medium text-[#DBCE97] hover:text-[#D4AF37] transition-colors duration-300 uppercase tracking-wider"
                 >
                   {link.label}

@@ -6,7 +6,7 @@ const Privacy = () => {
   return (
     <div className="bg-black text-[#DBCE97] min-h-screen">
       <Header />
-      <main className="container-custom pt-28 md:pt-32 pb-24 mb-12 space-y-12">
+      <main className="container-custom pb-24 mb-12 space-y-12" style={{ paddingTop: '7rem' }}>
         <header className="space-y-4">
           <p className="text-sm uppercase tracking-[0.2em] text-[#D4AF37]">Política de Privacidad</p>
           <h1 className="text-4xl md:text-5xl font-outfit font-bold text-white">Política de Privacidad</h1>
